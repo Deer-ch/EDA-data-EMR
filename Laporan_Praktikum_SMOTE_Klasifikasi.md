@@ -39,11 +39,10 @@ Sebelum menjalankan SMOTE, 6 fitur kategorikal EMR (`diagnosa`, `rumah`, `area`,
 
 ### 3. Action yang Dilakukan (Cangkok Hasil SMOTE ke Dataset Asli)
 Sesuai arahan modul (*"cangkok hasil SMOTE sesuai kebutuhan ke dataset asli, jangan menggunakan pure hasil SMOTE asli"*), dilakukan langkah perbaikan berikut:
-1. Menjalankan `SMOTE(random_state=42)` pada data OHE bertipe `float` dan menyimpan seluruh hasil mentahnya ke [`Hasil_Pure_SMOTE_EMR.xlsx`](Hasil_Pure_SMOTE_EMR.xlsx) (sheet `Pure_SMOTE_Float` dan `Pure_SMOTE_Int`) serta [`Hasil_Pure_SMOTE_EMR.csv`](Hasil_Pure_SMOTE_EMR.csv).
-2. Membaca kembali hasil *pure* SMOTE dari `Hasil_Pure_SMOTE_EMR.xlsx` (sheet `Pure_SMOTE_Float`) dan mengambil **hanya 4.907 baris sintetik** yang dibutuhkan (**1.621 baris** untuk Cluster 0 dan **3.286 baris** untuk Cluster 2).
-3. Melakukan *decoding* pada setiap grup fitur OHE baris sintetik menggunakan `idxmax(axis=1)` agar kembali menjadi **tepat satu label kategori diskrit yang valid** pada setiap kolom.
-4. **Mencangkokkan** (*concatenate*) 4.907 baris sintetik bersih tersebut ke **9.988 baris dataset asli yang utuh** (ditandai lewat kolom `Sumber_Data`: `Asli` vs `Sintetik (SMOTE)`).
-5. Hasil akhir menghasilkan **14.895 baris** dengan **0 missing values** dan distribusi seimbang sempurna (**4.965 baris** atau **33,33%** per cluster), serta terverifikasi 100% konsisten dengan karakteristik domain masing-masing cluster.
+1. Menjalankan `SMOTE(random_state=42)` pada data OHE bertipe `float`, melakukan *inverse-transform* (`idxmax` per grup fitur) agar kembali menjadi label kategori yang terbaca (`diagnosa`, `rumah`, `area`, `tipe`, `institusi`, `biaya berobat`), lalu menyimpan seluruh hasil *pure* SMOTE ke [`Hasil_Pure_SMOTE_EMR.xlsx`](Hasil_Pure_SMOTE_EMR.xlsx) (sheet utama `Hasil_Pure_SMOTE`, dilengkapi sheet bukti OHE mentah `Pure_SMOTE_OHE_Float` & `Pure_SMOTE_OHE_Int`) serta [`Hasil_Pure_SMOTE_EMR.csv`](Hasil_Pure_SMOTE_EMR.csv).
+2. Membaca kembali hasil *pure* SMOTE tersebut dan mengambil **hanya 4.907 baris sintetik** yang dibutuhkan (`Sumber_Baris == 'Sintetik (SMOTE)'`, terdiri dari **1.621 baris** Cluster 0 dan **3.286 baris** Cluster 2).
+3. **Mencangkokkan** (*concatenate*) 4.907 baris sintetik tersebut ke **9.988 baris dataset asli yang utuh** (ditandai lewat kolom `Sumber_Data`: `Asli` vs `Sintetik (SMOTE)`).
+4. Hasil akhir menghasilkan **14.895 baris** dengan **0 missing values** dan distribusi seimbang sempurna (**4.965 baris** atau **33,33%** per cluster), serta terverifikasi 100% konsisten dengan karakteristik domain masing-masing cluster.
 
 ![Perbandingan Sebelum dan Sesudah SMOTE](figures/02_perbandingan_smote.png)
 
