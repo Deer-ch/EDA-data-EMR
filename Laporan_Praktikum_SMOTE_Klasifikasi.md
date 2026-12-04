@@ -3,7 +3,7 @@
 Laporan ini disusun sebagai dokumentasi lengkap pengerjaan **Panduan Praktikum SMOTE — Data Modelling (Klasifikasi)** menggunakan dataset hasil clustering rekam medis elektronik (`Hasil_Clustering_EMR.xlsx`).
 
 Seluruh implementasi dibagi ke dalam dua notebook terpisah sesuai instruksi modul:
-1. **Notebook Data Balancing (SMOTE):** [`smote.ipynb`](smote.ipynb) → menyimpan hasil *pure* SMOTE ke [`Hasil_Pure_SMOTE_EMR.xlsx`](Hasil_Pure_SMOTE_EMR.xlsx) / [`Hasil_Pure_SMOTE_EMR.csv`](Hasil_Pure_SMOTE_EMR.csv), lalu mengambil data sintetiknya untuk dicangkok ke dataset awal menjadi [`Hasil_SMOTE_EMR.xlsx`](Hasil_SMOTE_EMR.xlsx) / [`Hasil_SMOTE_EMR.csv`](Hasil_SMOTE_EMR.csv)
+1. **Notebook Data Balancing (SMOTE):** [`smote.ipynb`](smote.ipynb) → menyimpan hasil *pure* SMOTE ke [`Hasil_Pure_SMOTE_EMR.xlsx`](Hasil_Pure_SMOTE_EMR.xlsx) / [`Hasil_Pure_SMOTE_EMR.csv`](Hasil_Pure_SMOTE_EMR.csv), lalu mengambil data sintetiknya untuk dicangkok ke dataset awal menjadi [`Hasil_SMOTE_EMR.xlsx`](Hasil_SMOTE_EMR.xlsx)
 2. **Notebook Model Klasifikasi:** [`klasifikasi_emr.ipynb`](klasifikasi_emr.ipynb)
 
 ---
