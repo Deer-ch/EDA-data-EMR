@@ -12,10 +12,10 @@ Repositori ini berisi rangkaian pengerjaan Eksplorasi Data (EDA), Clustering, Da
 - `Klasifikasi_Data_EMR_dengan_GridSearcvCV_dan_Random_Forest.ipynb` — Notebook klasifikasi Random Forest dengan GridSearchCV.
 
 ### Dataset dan Output
-- `dataset.xlsx` / `aha_dataset.csv` — Dataset awal.
+- `dataset.xlsx` — Dataset awal (sheet `ini_dataset`).
 - `Hasil_Clustering_EMR.xlsx` — Dataset hasil clustering K-Means (9.988 baris, 3 cluster).
-- `Hasil_Pure_SMOTE_EMR.xlsx` / `Hasil_Pure_SMOTE_EMR.csv` — Output *pure* SMOTE beserta bukti transformasi One-Hot Encoding.
-- `Hasil_SMOTE_EMR.xlsx` / `Hasil_SMOTE_EMR.csv` / `Hasil_SMOTE_EMR_updated.xlsx` — Dataset akhir hasil pencangkokan data sintetik ke dataset asli (14.895 baris, distribusi seimbang 4.965 baris per cluster).
+- `Hasil_Pure_SMOTE_EMR.xlsx` — Output *pure* SMOTE beserta bukti transformasi One-Hot Encoding.
+- `Hasil_SMOTE_EMR.xlsx` — Dataset akhir hasil pencangkokan data sintetik ke dataset asli (14.895 baris, distribusi seimbang 4.965 baris per cluster).
 
 ### Laporan dan Visualisasi
 - `Laporan_Praktikum_SMOTE_Klasifikasi.md` — Laporan lengkap praktikum SMOTE dan klasifikasi Random Forest.
